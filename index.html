@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FIFA World Cup 2026™ Predictor & Simulator</title>
+  <meta name="description" content="Predict every match of the FIFA World Cup 2026. Simulate the 48-team tournament, fill your bracket, and share with friends. Available in English & বাংলা.">
+  <meta name="keywords" content="FIFA World Cup 2026, predictor, simulator, bracket, football, soccer, বিশ্বকাপ ২০২৬">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="FIFA World Cup 2026™ Predictor & Simulator">
+  <meta property="og:description" content="Predict all 104 matches of the first-ever 48-team World Cup. Share your bracket!">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/og-image.png">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css?v=2.6">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="assets/trophy.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- ═══ LOADER ═══ -->
+  <div id="loader" class="loader">
+    <div class="loader-content">
+      <div class="loader-ball">⚽</div>
+      <div class="loader-text">Loading World Cup 2026...</div>
+    </div>
+  </div>
+
+  <!-- ═══ HEADER / NAV ═══ -->
+  <header id="main-header" class="header">
+    <div class="header-inner">
+      <div class="header-brand">
+      
+      </div>
+      <div class="header-actions">
+        <button id="btn-lang-toggle" class="btn-icon lang-toggle" title="Switch Language">
+          <span class="lang-label" id="lang-label">BN</span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Navigation -->
+    <nav id="main-nav" class="nav-bar">
+      <button class="nav-btn active" data-section="hero" id="nav-hero">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label" data-i18n="hero">Home</span>
+      </button>
+      <button class="nav-btn" data-section="schedule" id="nav-schedule">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label" data-i18n="navSchedule">Schedule</span>
+      </button>
+      <button class="nav-btn" data-section="groups" id="nav-groups">
+        <span class="nav-icon">⚽</span>
+        <span class="nav-label" data-i18n="navGroups">Groups</span>
+      </button>
+      <button class="nav-btn" data-section="bracket" id="nav-bracket">
+        <span class="nav-icon">🏟️</span>
+        <span class="nav-label" data-i18n="navBracket">Bracket</span>
+      </button>
+      <button class="nav-btn" data-section="journey" id="nav-journey">
+        <span class="nav-icon">🗺️</span>
+        <span class="nav-label" data-i18n="navJourney">Journey</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <main id="app">
+
+    <!-- ─── HERO SECTION ─── -->
+    <section id="section-hero" class="section section-hero active">
+      <div class="hero-bg">
+        <div class="hero-particles" id="hero-particles"></div>
+        <div class="hero-gradient"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-year">2026</span>
+          <span class="hero-hosts">🇺🇸 🇨🇦 🇲🇽</span>
+        </div>
+        <h1 class="hero-title" data-i18n="siteTitle">FIFA World Cup 2026™ Predictor</h1>
+        <p class="hero-subtitle" data-i18n="hero_cta_sub">Predict all 104 matches of the first-ever 48-team World Cup</p>
+        
+        <!-- Countdown -->
+        <div class="countdown" id="countdown">
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-days">00</span>
+            <span class="countdown-label" data-i18n="days">Days</span>
+          </div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-hours">00</span>
+            <span class="countdown-label" data-i18n="hours">Hours</span>
+          </div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-mins">00</span>
+            <span class="countdown-label" data-i18n="minutes">Minutes</span>
+          </div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-item">
+            <span class="countdown-value" id="cd-secs">00</span>
+            <span class="countdown-label" data-i18n="seconds">Seconds</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button id="btn-start" class="btn btn-primary btn-lg pulse-glow">
+            <span data-i18n="startPredicting">Start Predicting</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button id="btn-simulate-hero" class="btn btn-glass btn-lg">
+            <span>⚡</span>
+            <span data-i18n="simulateAll">Simulate All</span>
+          </button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-value">48</span>
+            <span class="stat-label">Teams</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">12</span>
+            <span class="stat-label">Groups</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">104</span>
+            <span class="stat-label">Matches</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">16</span>
+            <span class="stat-label">Cities</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SCHEDULE SECTION ─── -->
+    <section id="section-schedule" class="section section-schedule">
+      <div class="schedule-header">
+        <h2 class="section-title">
+          <span class="title-icon">📅</span>
+          <span data-i18n="navSchedule">Match Schedule</span>
+        </h2>
+        <p class="section-desc" data-i18n="scheduleDesc">Complete FIFA World Cup 2026 match schedule — all 104 games by date &amp; venue</p>
+      </div>
+
+      <!-- Schedule Filter Tabs -->
+      <div class="schedule-filter-tabs" id="schedule-filter-tabs">
+        <button class="schedule-filter-btn active" data-filter="all">All Matches</button>
+        <button class="schedule-filter-btn" data-filter="group">Group Stage</button>
+        <button class="schedule-filter-btn" data-filter="knockout">Knockout</button>
+      </div>
+
+      <!-- Schedule Content -->
+      <div class="schedule-content" id="schedule-content">
+        <!-- Generated by JS -->
+      </div>
+    </section>
+
+    <!-- ─── GROUP STAGE SECTION ─── -->
+    <section id="section-groups" class="section section-groups">
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div class="progress-header">
+          <span class="progress-title" data-i18n="groupStage">Group Stage</span>
+          <span class="progress-count" id="group-progress-count">0/72 <span data-i18n="matchesCompleted">matches predicted</span></span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="group-progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="section-actions">
+        <button id="btn-simulate-groups" class="btn btn-glass btn-sm">
+          <span>⚡</span> <span data-i18n="simulateAll">Simulate All</span>
+        </button>
+        <button id="btn-reset-groups" class="btn btn-ghost btn-sm">
+          <span>🔄</span> <span data-i18n="resetAll">Reset All</span>
+        </button>
+      </div>
+
+      <!-- Group Tabs -->
+      <div class="group-tabs" id="group-tabs">
+        <!-- Generated by JS: A through L tabs -->
+      </div>
+
+      <!-- Group Content Area -->
+      <div class="group-content" id="group-content">
+        <!-- Generated by JS: matches + standings table for selected group -->
+      </div>
+
+      <!-- Best Third Place Tracker -->
+      <div class="third-place-tracker" id="third-place-tracker" style="display:none;">
+        <h3 class="section-subtitle">
+          <span class="subtitle-icon">📊</span>
+          <span data-i18n="thirdPlaceTeams">3rd Place Teams</span>
+        </h3>
+        <div class="third-place-table" id="third-place-table">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+
+      <!-- Proceed to Knockout -->
+      <div id="groups-complete-banner" class="complete-banner" style="display:none;">
+        <div class="complete-banner-content">
+          <span class="complete-icon">🎉</span>
+          <span class="complete-text" data-i18n="groupsComplete">Group Stage Complete!</span>
+          <button id="btn-goto-knockout" class="btn btn-primary btn-sm">
+            <span data-i18n="proceedToKnockout">Proceed to Knockout Stage</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── KNOCKOUT BRACKET SECTION ─── -->
+    <section id="section-bracket" class="section section-bracket">
+      <div class="bracket-header">
+        <h2 class="section-title">
+          <span class="title-icon">🏟️</span>
+          <span data-i18n="knockout">Knockout Stage</span>
+        </h2>
+        <div class="bracket-actions">
+          <button id="btn-simulate-knockout" class="btn btn-glass btn-sm">
+            <span>⚡</span> <span data-i18n="simulateAll">Simulate All</span>
+          </button>
+          <button id="btn-download-bracket" class="btn btn-download btn-sm">
+            <span>📥</span> <span>Download Image</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Round Labels -->
+      <div class="bracket-round-labels" id="bracket-round-labels">
+        <!-- Generated by JS -->
+      </div>
+
+      <!-- Bracket Container -->
+      <div class="bracket-scroll" id="bracket-scroll">
+        <div class="bracket-container" id="bracket-container">
+          <!-- Generated by JS: Full knockout bracket tree -->
+        </div>
+      </div>
+
+      <!-- Champion Reveal -->
+      <div id="champion-reveal" class="champion-reveal" style="display:none;">
+        <div class="champion-card">
+          <div class="champion-confetti" id="champion-confetti"></div>
+          <div class="champion-trophy"><img src="assets/trophy.svg" class="champion-trophy-img" alt="FIFA World Cup Trophy"></div>
+          <h2 class="champion-title" data-i18n="yourChampion">Your Predicted Champion</h2>
+          <div class="champion-team" id="champion-team">
+            <!-- Flag + Name -->
+          </div>
+          <div class="champion-actions">
+            <button id="btn-share-champion" class="btn btn-primary btn-sm">
+              <span>📤</span> <span data-i18n="share">Share Bracket</span>
+            </button>
+            <button id="btn-download-champion" class="btn btn-download btn-sm">
+              <span>📥</span> <span>Download Image</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TEAM JOURNEY SECTION ─── -->
+    <section id="section-journey" class="section section-journey">
+      <h2 class="section-title">
+        <span class="title-icon">🗺️</span>
+        <span data-i18n="teamJourney">Team Journey</span>
+      </h2>
+      <p class="section-desc" data-i18n="journeyDesc">See your predicted journey for any team</p>
+
+      <!-- Team Selector -->
+      <div class="journey-selector" id="journey-selector">
+        <!-- Generated by JS: grid of team buttons -->
+      </div>
+
+      <!-- Journey Path -->
+      <div class="journey-path" id="journey-path" style="display:none;">
+        <!-- Generated by JS: animated journey visualization -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ SHARE MODAL ═══ -->
+  <div id="share-modal" class="modal" style="display:none;">
+    <div class="modal-overlay" id="share-modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="share-modal-close">✕</button>
+      <h3 class="modal-title" data-i18n="share">Share Bracket</h3>
+      <div class="share-buttons">
+        <button class="share-btn whatsapp" id="btn-share-wa">
+          <span class="share-icon">💬</span>
+          <span data-i18n="shareWhatsApp">Share on WhatsApp</span>
+        </button>
+        <button class="share-btn facebook" id="btn-share-fb">
+          <span class="share-icon">📘</span>
+          <span data-i18n="shareFacebook">Share on Facebook</span>
+        </button>
+        <button class="share-btn copy" id="btn-share-copy">
+          <span class="share-icon">🔗</span>
+          <span data-i18n="copyLink">Copy Link</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RESET CONFIRM MODAL ═══ -->
+  <div id="reset-modal" class="modal" style="display:none;">
+    <div class="modal-overlay" id="reset-modal-overlay"></div>
+    <div class="modal-content modal-sm">
+      <h3 class="modal-title" data-i18n="reset">Reset Predictions</h3>
+      <p class="modal-desc" data-i18n="resetConfirm">Are you sure? This will clear all your predictions.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger btn-sm" id="btn-reset-confirm">
+          <span data-i18n="yes">Yes</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-reset-cancel">
+          <span data-i18n="cancel">Cancel</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PENALTY MODAL ═══ -->
+  <div id="penalty-modal" class="modal" style="display:none;">
+    <div class="modal-overlay" id="penalty-modal-overlay"></div>
+    <div class="modal-content modal-sm">
+      <h3 class="modal-title" data-i18n="penalties">Penalties</h3>
+      <p class="modal-desc" id="penalty-desc">It's a draw! Who wins on penalties?</p>
+      <div class="penalty-choices" id="penalty-choices">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TOAST NOTIFICATION ═══ -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/trophy.svg" class="footer-trophy-img" alt="FIFA Trophy">
+        <span class="footer-tagline">FIFA World Cup 2026™ Predictor</span>
+      </div>
+      <div class="footer-credits">
+        <div class="footer-credit-line">
+          <span data-i18n="designedBy">Designed & Developed by</span>
+          <a href="https://mansibahsan.netlify.app/" target="_blank" rel="noopener" class="footer-link dev-link">Mansib Ahsan</a>
+        </div>
+        <div class="footer-credit-line">
+          <span data-i18n="poweredBy">Powered by</span>
+          <a href="https://stradigtech.com/" target="_blank" rel="noopener" class="footer-link company-link">Stradig Technology</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer" data-i18n="footer_disclaimer">This is a fan-made predictor tool. Not affiliated with FIFA.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js?v=2.6"></script>
+  <script src="js/app.js?v=2.6"></script>
+</body>
+</html>
